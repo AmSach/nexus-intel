@@ -1,0 +1,40 @@
+{
+  "version": 2,
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
+  "framework": "vite",
+  "routes": [
+    { "src": "/mobile", "dest": "/mobile.html" },
+    { "src": "/api/(.*)", "dest": "/api/$1" },
+    { "src": "/(.*)", "dest": "/index.html" }
+  ],
+  "headers": [
+    {
+      "source": "/api/(.*)",
+      "headers": [
+        { "key": "Access-Control-Allow-Origin", "value": "*" },
+        { "key": "Access-Control-Allow-Methods", "value": "GET, POST, OPTIONS" }
+      ]
+    },
+    {
+      "source": "/mobile",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=0, must-revalidate" }
+      ]
+    }
+  ],
+  "functions": {
+    "api/satellite.js":  { "maxDuration": 60 },
+    "api/signals.js":    { "maxDuration": 60 },
+    "api/intel.js":      { "maxDuration": 60 },
+    "api/threats.js":    { "maxDuration": 60 },
+    "api/gdelt.js":      { "maxDuration": 60 },
+    "api/alerts.js":     { "maxDuration": 30 },
+    "api/firms.js":      { "maxDuration": 30 },
+    "api/fred.js":       { "maxDuration": 30 },
+    "api/rss.js":        { "maxDuration": 30 },
+    "api/kalshi.js":     { "maxDuration": 30 },
+    "api/polymarket.js": { "maxDuration": 30 },
+    "api/ingest.js":     { "maxDuration": 60 }
+  }
+}
